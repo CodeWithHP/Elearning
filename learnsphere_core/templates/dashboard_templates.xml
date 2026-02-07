@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- My Courses Dashboard -->
+    <template id="my_courses" name="My Courses">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_learnsphere_my_courses">
+                <div class="container py-5">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h1>My Courses</h1>
+                            <p class="text-muted">
+                                <t t-out="total_courses"/> courses enrolled
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Tabs -->
+                    <ul class="nav nav-tabs mb-4">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#in_progress">
+                                In Progress (<t t-out="len(in_progress)"/>)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#completed">
+                                Completed (<t t-out="len(completed)"/>)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#not_started">
+                                Not Started (<t t-out="len(enrolled)"/>)
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- In Progress Tab -->
+                        <div class="tab-pane fade show active" id="in_progress">
+                            <div class="row">
+                                <t t-if="in_progress">
+                                    <t t-foreach="in_progress" t-as="progress">
+                                        <div class="col-md-4 mb-4">
+                                            <t t-call="learnsphere_core.course_progress_card">
+                                                <t t-set="p" t-value="progress"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <div class="col-12 text-center py-5">
+                                        <p class="text-muted">No courses in progress</p>
+                                        <a href="/courses" class="btn btn-primary">Browse Courses</a>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Completed Tab -->
+                        <div class="tab-pane fade" id="completed">
+                            <div class="row">
+                                <t t-if="completed">
+                                    <t t-foreach="completed" t-as="progress">
+                                        <div class="col-md-4 mb-4">
+                                            <t t-call="learnsphere_core.course_progress_card">
+                                                <t t-set="p" t-value="progress"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <div class="col-12 text-center py-5">
+                                        <p class="text-muted">No completed courses yet</p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Not Started Tab -->
+                        <div class="tab-pane fade" id="not_started">
+                            <div class="row">
+                                <t t-if="enrolled">
+                                    <t t-foreach="enrolled" t-as="progress">
+                                        <div class="col-md-4 mb-4">
+                                            <t t-call="learnsphere_core.course_progress_card">
+                                                <t t-set="p" t-value="progress"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <div class="col-12 text-center py-5">
+                                        <p class="text-muted">All enrolled courses have been started</p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Course Progress Card Component -->
+    <template id="course_progress_card" name="Course Progress Card">
+        <div class="card h-100">
+            <t t-if="p.course_id.image">
+                <img t-att-src="'/web/image/learnsphere.course/%s/image' % p.course_id.id"
+                     class="card-img-top" alt="Course" style="height: 150px; object-fit: cover;"/>
+            </t>
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a t-att-href="'/courses/%s' % p.course_id.id">
+                        <t t-out="p.course_id.name"/>
+                    </a>
+                </h5>
+                <div class="progress mb-3">
+                    <div class="progress-bar" role="progressbar" 
+                         t-att-style="'width: %s%%' % p.completion_percentage"
+                         t-att-class="'bg-success' if p.state == 'completed' else ''">
+                        <t t-out="'%.0f' % p.completion_percentage"/>%
+                    </div>
+                </div>
+                <p class="text-muted small">
+                    <t t-out="p.completed_lessons_count"/>/<t t-out="p.total_lessons_count"/> lessons completed
+                </p>
+            </div>
+            <div class="card-footer">
+                <t t-if="p.state == 'completed'">
+                    <a t-att-href="'/courses/%s' % p.course_id.id" class="btn btn-outline-success btn-sm w-100">
+                        <i class="fa fa-check me-2"/> Review Course
+                    </a>
+                </t>
+                <t t-elif="p.state == 'in_progress'">
+                    <a t-att-href="'/lesson/%s' % (p.current_lesson_id.id if p.current_lesson_id else p.course_id.lesson_ids[0].id if p.course_id.lesson_ids else 0)"
+                       class="btn btn-primary btn-sm w-100">
+                        Continue Learning
+                    </a>
+                </t>
+                <t t-else="">
+                    <a t-att-href="'/lesson/%s' % (p.course_id.lesson_ids[0].id if p.course_id.lesson_ids else 0)"
+                       class="btn btn-primary btn-sm w-100">
+                        Start Course
+                    </a>
+                </t>
+            </div>
+        </div>
+    </template>
+
+    <!-- Learner Profile Page -->
+    <template id="learner_profile" name="Learner Profile">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_learnsphere_profile">
+                <div class="container py-5">
+                    <div class="row">
+                        <!-- Profile Sidebar -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <img t-att-src="'/web/image/res.users/%s/image_128' % user.id"
+                                         class="rounded-circle mb-3" width="100" height="100"/>
+                                    <h4><t t-out="user.name"/></h4>
+                                    <p class="text-muted"><t t-out="user.email"/></p>
+                                    
+                                    <!-- Level Badge -->
+                                    <div class="my-3">
+                                        <span class="badge bg-primary fs-6">
+                                            <t t-out="dict(user._fields['learner_level'].selection).get(user.learner_level) or 'Beginner'"/>
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Points -->
+                                    <h3 class="text-primary"><t t-out="user.learner_points"/> Points</h3>
+                                    
+                                    <!-- Level Progress -->
+                                    <div class="progress mt-3" style="height: 10px;">
+                                        <div class="progress-bar bg-success" role="progressbar" 
+                                             t-att-style="'width: %s%%' % user.learner_level_progress"/>
+                                    </div>
+                                    <small class="text-muted">
+                                        <t t-out="'%.0f' % user.learner_level_progress"/>% to next level
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Stats Card -->
+                            <div class="card mt-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Statistics</h5>
+                                </div>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Courses Enrolled</span>
+                                        <strong><t t-out="dashboard['enrolled_count']"/></strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Courses Completed</span>
+                                        <strong><t t-out="dashboard['completed_count']"/></strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>In Progress</span>
+                                        <strong><t t-out="dashboard['in_progress_count']"/></strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Badges Earned</span>
+                                        <strong><t t-out="dashboard['badge_count']"/></strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="col-md-8">
+                            <!-- Badges Section -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-trophy me-2"/> My Badges
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <t t-if="dashboard['badges']">
+                                        <div class="row">
+                                            <t t-foreach="dashboard['badges']" t-as="ub">
+                                                <div class="col-md-3 col-6 text-center mb-3">
+                                                    <t t-if="ub.badge_id.image">
+                                                        <img t-att-src="'/web/image/learnsphere.badge/%s/image' % ub.badge_id.id"
+                                                             class="img-fluid mb-2" style="max-height: 80px;"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <i class="fa fa-certificate fa-4x text-warning mb-2"/>
+                                                    </t>
+                                                    <h6><t t-out="ub.badge_id.name"/></h6>
+                                                    <small class="text-muted">
+                                                        <t t-out="ub.earned_date.strftime('%b %d, %Y')"/>
+                                                    </small>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <p class="text-center text-muted py-4">
+                                            No badges earned yet. Complete courses and quizzes to earn badges!
+                                        </p>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-history me-2"/> My Courses
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <t t-if="dashboard['courses']">
+                                        <t t-foreach="dashboard['courses'][:5]" t-as="c">
+                                            <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">
+                                                        <a t-att-href="'/courses/%s' % c['course'].id">
+                                                            <t t-out="c['course'].name"/>
+                                                        </a>
+                                                    </h6>
+                                                    <div class="progress" style="height: 5px;">
+                                                        <div class="progress-bar" role="progressbar" 
+                                                             t-att-style="'width: %s%%' % c['progress']"/>
+                                                    </div>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <span t-att-class="'badge ' + ('bg-success' if c['state'] == 'completed' else 'bg-warning' if c['state'] == 'in_progress' else 'bg-secondary')">
+                                                        <t t-out="'%.0f' % c['progress']"/>%
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        <a href="/my/courses" class="btn btn-outline-primary btn-sm">
+                                            View All Courses
+                                        </a>
+                                    </t>
+                                    <t t-else="">
+                                        <p class="text-center text-muted py-4">
+                                            No courses enrolled yet. <a href="/courses">Browse courses</a>
+                                        </p>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

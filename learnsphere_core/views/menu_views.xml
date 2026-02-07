@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_learnsphere_root"
+              name="LearnSphere"
+              sequence="10"
+              web_icon="learnsphere_core,static/description/icon.png"/>
+
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_dashboard"
+              name="Dashboard"
+              parent="menu_learnsphere_root"
+              action="action_dashboard"
+              sequence="1"/>
+
+    <!-- Course Management Menu -->
+    <menuitem id="menu_course_management"
+              name="Course Management"
+              parent="menu_learnsphere_root"
+              sequence="10"/>
+
+    <menuitem id="menu_courses"
+              name="Courses"
+              parent="menu_course_management"
+              action="action_course_list"
+              sequence="1"/>
+
+    <menuitem id="menu_lessons"
+              name="Lessons"
+              parent="menu_course_management"
+              action="action_lesson_list"
+              sequence="2"/>
+
+    <menuitem id="menu_quizzes"
+              name="Quizzes"
+              parent="menu_course_management"
+              action="action_quiz_list"
+              sequence="3"/>
+
+    <menuitem id="menu_categories"
+              name="Categories"
+              parent="menu_course_management"
+              action="action_category_list"
+              sequence="10"/>
+
+    <menuitem id="menu_tags"
+              name="Tags"
+              parent="menu_course_management"
+              action="action_tag_list"
+              sequence="11"/>
+
+    <!-- Learners Menu -->
+    <menuitem id="menu_learners"
+              name="Learners"
+              parent="menu_learnsphere_root"
+              sequence="20"/>
+
+    <menuitem id="menu_attendees"
+              name="Enrollments"
+              parent="menu_learners"
+              action="action_attendee_list"
+              sequence="1"/>
+
+    <menuitem id="menu_progress"
+              name="Progress"
+              parent="menu_learners"
+              action="action_progress_list"
+              sequence="2"/>
+
+    <menuitem id="menu_quiz_attempts"
+              name="Quiz Attempts"
+              parent="menu_learners"
+              action="action_quiz_attempt_list"
+              sequence="3"/>
+
+    <!-- Gamification Menu -->
+    <menuitem id="menu_gamification"
+              name="Gamification"
+              parent="menu_learnsphere_root"
+              sequence="30"/>
+
+    <menuitem id="menu_badges"
+              name="Badges"
+              parent="menu_gamification"
+              action="action_badge_list"
+              sequence="1"/>
+
+    <menuitem id="menu_earned_badges"
+              name="Earned Badges"
+              parent="menu_gamification"
+              action="action_user_badge_list"
+              sequence="2"/>
+
+    <!-- Reviews Menu -->
+    <menuitem id="menu_reviews"
+              name="Reviews"
+              parent="menu_learnsphere_root"
+              action="action_review_list"
+              sequence="40"/>
+
+    <!-- Reporting Menu -->
+    <menuitem id="menu_reporting"
+              name="Reporting"
+              parent="menu_learnsphere_root"
+              sequence="50"
+              groups="group_instructor"/>
+
+    <menuitem id="menu_course_analytics"
+              name="Course Analytics"
+              parent="menu_reporting"
+              action="action_instructor_analytics"
+              sequence="1"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_configuration"
+              name="Configuration"
+              parent="menu_learnsphere_root"
+              sequence="100"
+              groups="group_admin"/>
+
+    <menuitem id="menu_config_categories"
+              name="Categories"
+              parent="menu_configuration"
+              action="action_category_list"
+              sequence="1"/>
+
+    <menuitem id="menu_config_tags"
+              name="Tags"
+              parent="menu_configuration"
+              action="action_tag_list"
+              sequence="2"/>
+
+    <menuitem id="menu_config_badges"
+              name="Badge Definitions"
+              parent="menu_configuration"
+              action="action_badge_list"
+              sequence="3"/>
+
+</odoo>

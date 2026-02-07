@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Review Tree View -->
+    <record id="view_review_tree" model="ir.ui.view">
+        <field name="name">learnsphere.review.tree</field>
+        <field name="model">learnsphere.review</field>
+        <field name="arch" type="xml">
+            <tree string="Reviews">
+                <field name="course_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="rating"/>
+                <field name="title"/>
+                <field name="is_verified"/>
+                <field name="helpful_count"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Review Form View -->
+    <record id="view_review_form" model="ir.ui.view">
+        <field name="name">learnsphere.review.form</field>
+        <field name="model">learnsphere.review</field>
+        <field name="arch" type="xml">
+            <form string="Review">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="course_id"/>
+                            <field name="user_id"/>
+                            <field name="rating" widget="priority"/>
+                        </group>
+                        <group>
+                            <field name="is_verified"/>
+                            <field name="helpful_count"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                    <group string="Review">
+                        <field name="title" placeholder="Review title..."/>
+                        <field name="review_text" nolabel="1" colspan="2" 
+                               placeholder="Write your review..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Review Search View -->
+    <record id="view_review_search" model="ir.ui.view">
+        <field name="name">learnsphere.review.search</field>
+        <field name="model">learnsphere.review</field>
+        <field name="arch" type="xml">
+            <search string="Search Reviews">
+                <field name="course_id"/>
+                <field name="user_id"/>
+                <separator/>
+                <filter string="5 Stars" name="five_star" domain="[('rating', '=', '5')]"/>
+                <filter string="4+ Stars" name="four_plus" domain="[('rating', 'in', ['4', '5'])]"/>
+                <filter string="Verified" name="verified" domain="[('is_verified', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Course" name="group_course" context="{'group_by': 'course_id'}"/>
+                    <filter string="Rating" name="group_rating" context="{'group_by': 'rating'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Review Action -->
+    <record id="action_review_list" model="ir.actions.act_window">
+        <field name="name">Reviews</field>
+        <field name="res_model">learnsphere.review</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No reviews yet
+            </p>
+            <p>
+                Reviews will appear here when learners rate courses.
+            </p>
+        </field>
+    </record>
+
+</odoo>

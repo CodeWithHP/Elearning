@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Lesson Player Page -->
+    <template id="lesson_player" name="Lesson Player">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_learnsphere_lesson_player">
+                <!-- Lesson Header -->
+                <div class="bg-dark text-white py-3">
+                    <div class="container">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <a href="#" class="text-white text-decoration-none" 
+                                   onclick="history.back(); return false;">
+                                    <i class="fa fa-arrow-left me-2"/>
+                                </a>
+                                <a t-att-href="'/courses/%s' % course.id" class="text-white text-decoration-none">
+                                    <t t-out="course.name"/>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="badge bg-light text-dark">
+                                    Progress: <t t-out="'%.0f' % progress.completion_percentage"/>%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container-fluid">
+                    <div class="row">
+                        <!-- Main Content Area -->
+                        <div class="col-lg-9 p-0">
+                            <div class="o_lesson_content bg-light" style="min-height: 500px;">
+                                
+                                <!-- Video Content -->
+                                <t t-if="lesson.lesson_type == 'video'">
+                                    <div class="ratio ratio-16x9">
+                                        <t t-if="video_embed_url">
+                                            <iframe t-att-src="video_embed_url" 
+                                                    allowfullscreen="allowfullscreen"
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"/>
+                                        </t>
+                                        <t t-elif="lesson.video_file">
+                                            <video controls="controls" class="w-100">
+                                                <source t-att-src="'/web/content/learnsphere.lesson/%s/video_file' % lesson.id"/>
+                                            </video>
+                                        </t>
+                                    </div>
+                                </t>
+
+                                <!-- Document Content -->
+                                <t t-if="lesson.lesson_type == 'document'">
+                                    <div class="p-4 text-center">
+                                        <i class="fa fa-file-text fa-5x text-muted mb-4"/>
+                                        <h4><t t-out="lesson.document_filename"/></h4>
+                                        <div class="mt-4">
+                                            <a t-att-href="'/web/content/learnsphere.lesson/%s/document_file?download=true' % lesson.id"
+                                               class="btn btn-primary btn-lg" t-if="lesson.allow_download">
+                                                <i class="fa fa-download me-2"/> Download Document
+                                            </a>
+                                            <a t-att-href="'/web/content/learnsphere.lesson/%s/document_file' % lesson.id"
+                                               class="btn btn-outline-primary btn-lg" target="_blank">
+                                                <i class="fa fa-eye me-2"/> View Document
+                                            </a>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Image Content -->
+                                <t t-if="lesson.lesson_type == 'image'">
+                                    <div class="p-4 text-center">
+                                        <img t-att-src="'/web/image/learnsphere.lesson/%s/image_file' % lesson.id"
+                                             class="img-fluid" style="max-height: 500px;"/>
+                                    </div>
+                                </t>
+
+                                <!-- Quiz Content -->
+                                <t t-if="lesson.lesson_type == 'quiz'">
+                                    <div class="p-4 text-center">
+                                        <i class="fa fa-question-circle fa-5x text-primary mb-4"/>
+                                        <h4><t t-out="lesson.quiz_id.name"/></h4>
+                                        <p class="text-muted">
+                                            <t t-out="lesson.quiz_id.question_count"/> questions
+                                            <t t-if="lesson.quiz_id.time_limit">
+                                                | <t t-out="lesson.quiz_id.time_limit"/> minutes
+                                            </t>
+                                            | Passing: <t t-out="lesson.quiz_id.passing_score"/>%
+                                        </p>
+                                        <a t-att-href="'/quiz/%s/start' % lesson.quiz_id.id"
+                                           class="btn btn-primary btn-lg">
+                                            <i class="fa fa-play me-2"/> Start Quiz
+                                        </a>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- Lesson Info -->
+                            <div class="p-4">
+                                <h3><t t-out="lesson.name"/></h3>
+                                <t t-if="lesson.description">
+                                    <p><t t-out="lesson.description"/></p>
+                                </t>
+
+                                <!-- Navigation & Complete Button -->
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <div>
+                                        <t t-if="prev_lesson">
+                                            <a t-att-href="'/lesson/%s' % prev_lesson.id" 
+                                               class="btn btn-outline-secondary">
+                                                <i class="fa fa-arrow-left me-2"/> Previous
+                                            </a>
+                                        </t>
+                                    </div>
+                                    <div>
+                                        <t t-if="not is_completed and lesson.lesson_type != 'quiz'">
+                                            <button id="btn_complete" class="btn btn-success me-2"
+                                                    t-att-data-lesson-id="lesson.id">
+                                                <i class="fa fa-check me-2"/> Mark Complete
+                                            </button>
+                                        </t>
+                                        <t t-if="is_completed">
+                                            <span class="text-success me-3">
+                                                <i class="fa fa-check-circle"/> Completed
+                                            </span>
+                                        </t>
+                                        <t t-if="next_lesson">
+                                            <a t-att-href="'/lesson/%s' % next_lesson.id" 
+                                               class="btn btn-primary">
+                                                Next <i class="fa fa-arrow-right ms-2"/>
+                                            </a>
+                                        </t>
+                                        <t t-else="">
+                                            <a t-att-href="'/courses/%s' % course.id" 
+                                               class="btn btn-primary">
+                                                Back to Course
+                                            </a>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar - Lesson List -->
+                        <div class="col-lg-3 bg-white border-start" style="max-height: 600px; overflow-y: auto;">
+                            <div class="p-3">
+                                <h5>Course Content</h5>
+                                <div class="list-group list-group-flush">
+                                    <t t-foreach="course.lesson_ids.sorted('sequence')" t-as="l">
+                                        <a t-att-href="'/lesson/%s' % l.id"
+                                           t-att-class="'list-group-item list-group-item-action' + (' active' if l.id == lesson.id else '')">
+                                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                                <div>
+                                                    <t t-if="l.id in progress.completed_lesson_ids.ids">
+                                                        <i class="fa fa-check-circle text-success me-2"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <i class="fa fa-circle-o me-2"/>
+                                                    </t>
+                                                    <span class="small"><t t-out="l.name"/></span>
+                                                </div>
+                                                <small class="text-muted">
+                                                    <t t-if="l.lesson_type == 'video'">
+                                                        <i class="fa fa-play"/>
+                                                    </t>
+                                                    <t t-elif="l.lesson_type == 'quiz'">
+                                                        <i class="fa fa-question"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <i class="fa fa-file"/>
+                                                    </t>
+                                                </small>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JavaScript for Mark Complete -->
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    var btnComplete = document.getElementById('btn_complete');
+                    if (btnComplete) {
+                        btnComplete.addEventListener('click', function() {
+                            var lessonId = this.dataset.lessonId;
+                            fetch('/lesson/' + lessonId + '/complete', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({jsonrpc: '2.0', method: 'call', params: {}})
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result &amp;&amp; data.result.success) {
+                                    location.reload();
+                                }
+                            });
+                        });
+                    }
+                });
+            </script>
+        </t>
+    </template>
+
+</odoo>

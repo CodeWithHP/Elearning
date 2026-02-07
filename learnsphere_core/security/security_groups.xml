@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Module Category -->
+        <record id="module_category_learnsphere" model="ir.module.category">
+            <field name="name">LearnSphere</field>
+            <field name="description">LearnSphere eLearning Platform</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Learner Group - Base access for enrolled users -->
+        <record id="group_learner" model="res.groups">
+            <field name="name">Learner</field>
+            <field name="category_id" ref="module_category_learnsphere"/>
+            <field name="comment">
+                Learners can:
+                - View published courses based on visibility rules
+                - Enroll in courses
+                - Access lessons and quizzes
+                - Track their own progress
+                - Submit reviews
+                - Earn points and badges
+            </field>
+        </record>
+
+        <!-- Instructor Group - Can create and manage own courses -->
+        <record id="group_instructor" model="res.groups">
+            <field name="name">Instructor</field>
+            <field name="category_id" ref="module_category_learnsphere"/>
+            <field name="implied_ids" eval="[(4, ref('group_learner'))]"/>
+            <field name="comment">
+                Instructors can:
+                - Create and edit their own courses
+                - Manage lessons, quizzes, and content
+                - View attendees of their courses
+                - Publish/unpublish courses
+                - View analytics for their courses
+            </field>
+        </record>
+
+        <!-- Admin Group - Full access to all features -->
+        <record id="group_admin" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="category_id" ref="module_category_learnsphere"/>
+            <field name="implied_ids" eval="[(4, ref('group_instructor'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">
+                Administrators can:
+                - Full access to all courses regardless of ownership
+                - Manage all users and instructors
+                - Configure system settings
+                - Access all reports and analytics
+                - Manage badges and rewards
+            </field>
+        </record>
+
+        <!-- Record Rules -->
+        
+        <!-- Course Rules -->
+        <record id="rule_course_learner" model="ir.rule">
+            <field name="name">Learner: View Published Courses</field>
+            <field name="model_id" ref="model_learnsphere_course"/>
+            <field name="domain_force">[
+                ('is_published', '=', True),
+                '|',
+                    ('visibility', '=', 'public'),
+                    '|',
+                    ('visibility', '=', 'members'),
+                    '&amp;',
+                        ('visibility', '=', 'enrolled'),
+                        ('attendee_ids.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_learner'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_course_instructor" model="ir.rule">
+            <field name="name">Instructor: Manage Own Courses</field>
+            <field name="model_id" ref="model_learnsphere_course"/>
+            <field name="domain_force">[('instructor_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_instructor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_course_admin" model="ir.rule">
+            <field name="name">Admin: Full Course Access</field>
+            <field name="model_id" ref="model_learnsphere_course"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        </record>
+
+        <!-- Lesson Rules -->
+        <record id="rule_lesson_learner" model="ir.rule">
+            <field name="name">Learner: View Enrolled Course Lessons</field>
+            <field name="model_id" ref="model_learnsphere_lesson"/>
+            <field name="domain_force">[
+                '|',
+                    ('is_preview', '=', True),
+                    ('course_id.attendee_ids.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_learner'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_lesson_instructor" model="ir.rule">
+            <field name="name">Instructor: Manage Own Course Lessons</field>
+            <field name="model_id" ref="model_learnsphere_lesson"/>
+            <field name="domain_force">[('course_id.instructor_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_instructor'))]"/>
+        </record>
+
+        <!-- Progress Rules -->
+        <record id="rule_progress_learner" model="ir.rule">
+            <field name="name">Learner: Own Progress Only</field>
+            <field name="model_id" ref="model_learnsphere_progress"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_learner'))]"/>
+        </record>
+
+        <record id="rule_progress_instructor" model="ir.rule">
+            <field name="name">Instructor: View Own Course Progress</field>
+            <field name="model_id" ref="model_learnsphere_progress"/>
+            <field name="domain_force">[('course_id.instructor_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_instructor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Quiz Attempt Rules -->
+        <record id="rule_quiz_attempt_learner" model="ir.rule">
+            <field name="name">Learner: Own Attempts Only</field>
+            <field name="model_id" ref="model_learnsphere_quiz_attempt"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_learner'))]"/>
+        </record>
+
+        <!-- Review Rules -->
+        <record id="rule_review_read_all" model="ir.rule">
+            <field name="name">Everyone: Read All Reviews</field>
+            <field name="model_id" ref="model_learnsphere_review"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_learner'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_review_write_own" model="ir.rule">
+            <field name="name">Learner: Write Own Reviews</field>
+            <field name="model_id" ref="model_learnsphere_review"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_learner'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

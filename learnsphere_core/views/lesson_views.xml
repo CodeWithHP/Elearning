@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Lesson Tree View -->
+    <record id="view_lesson_tree" model="ir.ui.view">
+        <field name="name">learnsphere.lesson.tree</field>
+        <field name="model">learnsphere.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Lessons" default_order="course_id,sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="lesson_type" widget="badge"
+                       decoration-info="lesson_type == 'video'"
+                       decoration-success="lesson_type == 'document'"
+                       decoration-warning="lesson_type == 'image'"
+                       decoration-danger="lesson_type == 'quiz'"/>
+                <field name="duration"/>
+                <field name="is_preview"/>
+                <field name="is_mandatory"/>
+                <field name="course_state" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Lesson Form View -->
+    <record id="view_lesson_form" model="ir.ui.view">
+        <field name="name">learnsphere.lesson.form</field>
+        <field name="model">learnsphere.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Lesson">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Lesson Title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Basic Information">
+                            <field name="course_id"/>
+                            <field name="sequence"/>
+                            <field name="lesson_type" widget="radio"/>
+                            <field name="duration" widget="float_time"/>
+                        </group>
+                        <group string="Settings">
+                            <field name="is_preview"/>
+                            <field name="is_mandatory"/>
+                            <field name="allow_download" invisible="lesson_type != 'document'"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                    
+                    <!-- Video Content -->
+                    <group string="Video Content" invisible="lesson_type != 'video'">
+                        <group>
+                            <field name="video_source" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="video_url" invisible="video_source != 'url'"
+                                   placeholder="https://www.youtube.com/watch?v=..."/>
+                            <field name="video_file" filename="video_filename" 
+                                   invisible="video_source != 'file'"/>
+                            <field name="video_filename" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Document Content -->
+                    <group string="Document Content" invisible="lesson_type != 'document'">
+                        <field name="document_file" filename="document_filename"/>
+                        <field name="document_filename" invisible="1"/>
+                        <field name="document_type"/>
+                    </group>
+                    
+                    <!-- Image Content -->
+                    <group string="Image Content" invisible="lesson_type != 'image'">
+                        <field name="image_file" widget="image" filename="image_filename"/>
+                        <field name="image_filename" invisible="1"/>
+                    </group>
+                    
+                    <!-- Quiz Content -->
+                    <group string="Quiz" invisible="lesson_type != 'quiz'">
+                        <field name="quiz_id" 
+                               domain="[('course_id', '=', course_id)]"
+                               context="{'default_course_id': course_id}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Lesson Search View -->
+    <record id="view_lesson_search" model="ir.ui.view">
+        <field name="name">learnsphere.lesson.search</field>
+        <field name="model">learnsphere.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Search Lessons">
+                <field name="name"/>
+                <field name="course_id"/>
+                <separator/>
+                <filter string="Video" name="video" domain="[('lesson_type', '=', 'video')]"/>
+                <filter string="Document" name="document" domain="[('lesson_type', '=', 'document')]"/>
+                <filter string="Image" name="image" domain="[('lesson_type', '=', 'image')]"/>
+                <filter string="Quiz" name="quiz" domain="[('lesson_type', '=', 'quiz')]"/>
+                <separator/>
+                <filter string="Preview" name="preview" domain="[('is_preview', '=', True)]"/>
+                <filter string="Mandatory" name="mandatory" domain="[('is_mandatory', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Course" name="group_course" context="{'group_by': 'course_id'}"/>
+                    <filter string="Lesson Type" name="group_type" context="{'group_by': 'lesson_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Lesson Action -->
+    <record id="action_lesson_list" model="ir.actions.act_window">
+        <field name="name">Lessons</field>
+        <field name="res_model">learnsphere.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first lesson
+            </p>
+            <p>
+                Lessons contain the learning content - videos, documents, images, or quizzes.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Badge Tree View -->
+    <record id="view_badge_tree" model="ir.ui.view">
+        <field name="name">learnsphere.badge.tree</field>
+        <field name="model">learnsphere.badge</field>
+        <field name="arch" type="xml">
+            <tree string="Badges">
+                <field name="sequence" widget="handle"/>
+                <field name="image" widget="image" options="{'size': [50, 50]}"/>
+                <field name="name"/>
+                <field name="badge_type"/>
+                <field name="courses_required" invisible="badge_type != 'completion'"/>
+                <field name="points_required" invisible="badge_type != 'points'"/>
+                <field name="quizzes_required" invisible="badge_type != 'quiz'"/>
+                <field name="times_awarded"/>
+                <field name="is_active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Badge Form View -->
+    <record id="view_badge_form" model="ir.ui.view">
+        <field name="name">learnsphere.badge.form</field>
+        <field name="model">learnsphere.badge</field>
+        <field name="arch" type="xml">
+            <form string="Badge">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-users"
+                                name="%(learnsphere_core.action_user_badge_list)d"
+                                type="action"
+                                context="{'search_default_badge_id': active_id}">
+                            <field name="times_awarded" widget="statinfo" string="Awarded"/>
+                        </button>
+                    </div>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Badge Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Badge Type">
+                            <field name="badge_type" widget="radio"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Settings">
+                            <field name="is_active"/>
+                            <field name="is_unique"/>
+                        </group>
+                    </group>
+                    <group string="Criteria">
+                        <group>
+                            <field name="courses_required" 
+                                   invisible="badge_type != 'completion'"/>
+                            <field name="points_required" 
+                                   invisible="badge_type != 'points'"/>
+                            <field name="quizzes_required" 
+                                   invisible="badge_type != 'quiz'"/>
+                            <field name="streak_days" 
+                                   invisible="badge_type != 'streak'"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Badge Action -->
+    <record id="action_badge_list" model="ir.actions.act_window">
+        <field name="name">Badges</field>
+        <field name="res_model">learnsphere.badge</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_is_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first badge
+            </p>
+            <p>
+                Badges motivate learners by rewarding achievements.
+            </p>
+        </field>
+    </record>
+
+    <!-- User Badge Tree View -->
+    <record id="view_user_badge_tree" model="ir.ui.view">
+        <field name="name">learnsphere.user.badge.tree</field>
+        <field name="model">learnsphere.user.badge</field>
+        <field name="arch" type="xml">
+            <tree string="Earned Badges">
+                <field name="badge_image" widget="image" options="{'size': [40, 40]}"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="badge_id"/>
+                <field name="earned_date"/>
+                <field name="course_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- User Badge Form View -->
+    <record id="view_user_badge_form" model="ir.ui.view">
+        <field name="name">learnsphere.user.badge.form</field>
+        <field name="model">learnsphere.user.badge</field>
+        <field name="arch" type="xml">
+            <form string="Earned Badge">
+                <sheet>
+                    <field name="badge_image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="badge_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="badge_id"/>
+                        </group>
+                        <group>
+                            <field name="earned_date"/>
+                            <field name="course_id"/>
+                        </group>
+                    </group>
+                    <group string="Badge Description">
+                        <field name="badge_description" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- User Badge Search View -->
+    <record id="view_user_badge_search" model="ir.ui.view">
+        <field name="name">learnsphere.user.badge.search</field>
+        <field name="model">learnsphere.user.badge</field>
+        <field name="arch" type="xml">
+            <search string="Search Earned Badges">
+                <field name="user_id"/>
+                <field name="badge_id"/>
+                <field name="course_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Badge" name="group_badge" context="{'group_by': 'badge_id'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- User Badge Action -->
+    <record id="action_user_badge_list" model="ir.actions.act_window">
+        <field name="name">Earned Badges</field>
+        <field name="res_model">learnsphere.user.badge</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No badges earned yet
+            </p>
+            <p>
+                Badges will appear here when learners earn them.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dashboard Action (Overview Stats) -->
+    <record id="action_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">learnsphere.course</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{
+            'search_default_published': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Welcome to LearnSphere!
+            </p>
+            <p>
+                Start by creating your first course to build your learning platform.
+            </p>
+        </field>
+    </record>
+
+    <!-- All Courses Overview Action -->
+    <record id="action_all_courses" model="ir.actions.act_window">
+        <field name="name">All Courses</field>
+        <field name="res_model">learnsphere.course</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No courses yet
+            </p>
+        </field>
+    </record>
+
+    <!-- Instructor Analytics Action - Courses with stats -->
+    <record id="action_instructor_analytics" model="ir.actions.act_window">
+        <field name="name">Course Analytics</field>
+        <field name="res_model">learnsphere.course</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_my_courses': 1}</field>
+        <field name="domain">[]</field>
+    </record>
+
+    <!-- Analytics Tree View -->
+    <record id="view_course_analytics_tree" model="ir.ui.view">
+        <field name="name">learnsphere.course.analytics.tree</field>
+        <field name="model">learnsphere.course</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <tree string="Course Analytics" create="0" edit="0">
+                <field name="name"/>
+                <field name="total_enrollments"/>
+                <field name="completion_rate" widget="progressbar"/>
+                <field name="average_rating" widget="priority"/>
+                <field name="review_count"/>
+                <field name="lesson_count"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

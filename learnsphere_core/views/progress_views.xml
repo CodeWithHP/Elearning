@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Progress Tree View -->
+    <record id="view_progress_tree" model="ir.ui.view">
+        <field name="name">learnsphere.progress.tree</field>
+        <field name="model">learnsphere.progress</field>
+        <field name="arch" type="xml">
+            <tree string="Progress">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="course_id"/>
+                <field name="completed_lessons_count"/>
+                <field name="total_lessons_count"/>
+                <field name="completion_percentage" widget="progressbar"/>
+                <field name="last_accessed"/>
+                <field name="total_time_spent"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'enrolled'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'completed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Progress Form View -->
+    <record id="view_progress_form" model="ir.ui.view">
+        <field name="name">learnsphere.progress.form</field>
+        <field name="model">learnsphere.progress</field>
+        <field name="arch" type="xml">
+            <form string="Progress">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Enrollment">
+                            <field name="user_id"/>
+                            <field name="course_id"/>
+                            <field name="enrollment_date"/>
+                        </group>
+                        <group string="Progress">
+                            <field name="completion_percentage" widget="progressbar"/>
+                            <field name="completed_lessons_count"/>
+                            <field name="total_lessons_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Time Tracking">
+                            <field name="first_access_date"/>
+                            <field name="last_accessed"/>
+                            <field name="completion_date"/>
+                            <field name="total_time_spent"/>
+                        </group>
+                        <group string="Current Lesson">
+                            <field name="current_lesson_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Completed Lessons" name="completed">
+                            <field name="completed_lesson_ids">
+                                <tree>
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="lesson_type"/>
+                                    <field name="duration"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Progress Search View -->
+    <record id="view_progress_search" model="ir.ui.view">
+        <field name="name">learnsphere.progress.search</field>
+        <field name="model">learnsphere.progress</field>
+        <field name="arch" type="xml">
+            <search string="Search Progress">
+                <field name="user_id"/>
+                <field name="course_id"/>
+                <separator/>
+                <filter string="Enrolled" name="enrolled" domain="[('state', '=', 'enrolled')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Course" name="group_course" context="{'group_by': 'course_id'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Progress Action -->
+    <record id="action_progress_list" model="ir.actions.act_window">
+        <field name="name">Learner Progress</field>
+        <field name="res_model">learnsphere.progress</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No progress records yet
+            </p>
+            <p>
+                Progress records are created when learners enroll in courses.
+            </p>
+        </field>
+    </record>
+
+</odoo>

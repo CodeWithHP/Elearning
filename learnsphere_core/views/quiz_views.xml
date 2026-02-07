@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Quiz Tree View -->
+    <record id="view_quiz_tree" model="ir.ui.view">
+        <field name="name">learnsphere.quiz.tree</field>
+        <field name="model">learnsphere.quiz</field>
+        <field name="arch" type="xml">
+            <tree string="Quizzes">
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="question_count"/>
+                <field name="total_points"/>
+                <field name="passing_score"/>
+                <field name="max_attempts"/>
+                <field name="time_limit"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Quiz Form View -->
+    <record id="view_quiz_form" model="ir.ui.view">
+        <field name="name">learnsphere.quiz.form</field>
+        <field name="model">learnsphere.quiz</field>
+        <field name="arch" type="xml">
+            <form string="Quiz">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-pencil-square-o"
+                                name="%(learnsphere_core.action_quiz_attempt_list)d"
+                                type="action"
+                                context="{'search_default_quiz_id': active_id}">
+                            <field name="attempt_count" widget="statinfo" string="Attempts"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Quiz Title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Basic Settings">
+                            <field name="course_id"/>
+                            <field name="lesson_id" 
+                                   domain="[('course_id', '=', course_id), ('lesson_type', '=', 'quiz')]"/>
+                            <field name="passing_score"/>
+                            <field name="max_attempts" help="0 = Unlimited"/>
+                            <field name="time_limit" help="0 = No limit"/>
+                        </group>
+                        <group string="Display Settings">
+                            <field name="show_correct_answers"/>
+                            <field name="shuffle_questions"/>
+                            <field name="shuffle_options"/>
+                            <field name="one_question_per_page"/>
+                        </group>
+                    </group>
+                    <group string="Reward Points (Attempt-Based)">
+                        <group>
+                            <field name="points_first_attempt"/>
+                            <field name="points_second_attempt"/>
+                            <field name="points_third_plus"/>
+                        </group>
+                        <group>
+                            <div class="alert alert-info" role="alert">
+                                <strong>Reward Logic:</strong>
+                                <ul class="mb-0">
+                                    <li>1st attempt pass: <field name="points_first_attempt" readonly="1" nolabel="1"/> points</li>
+                                    <li>2nd attempt pass: <field name="points_second_attempt" readonly="1" nolabel="1"/> points</li>
+                                    <li>3rd+ attempt pass: <field name="points_third_plus" readonly="1" nolabel="1"/> points</li>
+                                </ul>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Questions" name="questions">
+                            <field name="question_ids">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="question_text"/>
+                                    <field name="question_type"/>
+                                    <field name="points"/>
+                                </tree>
+                                <form string="Question">
+                                    <group>
+                                        <group>
+                                            <field name="question_type" widget="radio"/>
+                                            <field name="points"/>
+                                            <field name="sequence"/>
+                                        </group>
+                                        <group>
+                                            <field name="image" widget="image"/>
+                                        </group>
+                                    </group>
+                                    <group string="Question Text">
+                                        <field name="question_text" nolabel="1" colspan="2"/>
+                                    </group>
+                                    <group string="Answer Options">
+                                        <field name="option_ids" nolabel="1">
+                                            <tree editable="bottom">
+                                                <field name="sequence" widget="handle"/>
+                                                <field name="option_text"/>
+                                                <field name="is_correct"/>
+                                            </tree>
+                                        </field>
+                                    </group>
+                                    <group string="Explanation (shown after answering)">
+                                        <field name="explanation" nolabel="1" colspan="2"/>
+                                    </group>
+                                </form>
+                            </field>
+                            <group>
+                                <field name="question_count" readonly="1"/>
+                                <field name="total_points" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quiz Search View -->
+    <record id="view_quiz_search" model="ir.ui.view">
+        <field name="name">learnsphere.quiz.search</field>
+        <field name="model">learnsphere.quiz</field>
+        <field name="arch" type="xml">
+            <search string="Search Quizzes">
+                <field name="name"/>
+                <field name="course_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Course" name="group_course" context="{'group_by': 'course_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Quiz Action -->
+    <record id="action_quiz_list" model="ir.actions.act_window">
+        <field name="name">Quizzes</field>
+        <field name="res_model">learnsphere.quiz</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first quiz
+            </p>
+            <p>
+                Quizzes help assess learner knowledge and award points based on performance.
+            </p>
+        </field>
+    </record>
+
+    <!-- Quiz Attempt Tree View -->
+    <record id="view_quiz_attempt_tree" model="ir.ui.view">
+        <field name="name">learnsphere.quiz.attempt.tree</field>
+        <field name="model">learnsphere.quiz.attempt</field>
+        <field name="arch" type="xml">
+            <tree string="Quiz Attempts">
+                <field name="quiz_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="attempt_number"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="time_spent"/>
+                <field name="score" widget="progressbar"/>
+                <field name="points_earned"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'passed'"
+                       decoration-danger="state == 'failed'"
+                       decoration-info="state == 'in_progress'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Quiz Attempt Form View -->
+    <record id="view_quiz_attempt_form" model="ir.ui.view">
+        <field name="name">learnsphere.quiz.attempt.form</field>
+        <field name="model">learnsphere.quiz.attempt</field>
+        <field name="arch" type="xml">
+            <form string="Quiz Attempt">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="quiz_id"/>
+                            <field name="user_id"/>
+                            <field name="attempt_number"/>
+                            <field name="course_id"/>
+                        </group>
+                        <group>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="time_spent"/>
+                        </group>
+                    </group>
+                    <group string="Results">
+                        <group>
+                            <field name="score" widget="progressbar"/>
+                            <field name="passing_score"/>
+                        </group>
+                        <group>
+                            <field name="correct_count"/>
+                            <field name="total_questions"/>
+                            <field name="points_earned"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Answers" name="answers">
+                            <field name="answer_ids">
+                                <tree>
+                                    <field name="question_id"/>
+                                    <field name="selected_option_ids" widget="many2many_tags"/>
+                                    <field name="is_correct" widget="boolean"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quiz Attempt Search View -->
+    <record id="view_quiz_attempt_search" model="ir.ui.view">
+        <field name="name">learnsphere.quiz.attempt.search</field>
+        <field name="model">learnsphere.quiz.attempt</field>
+        <field name="arch" type="xml">
+            <search string="Search Attempts">
+                <field name="quiz_id"/>
+                <field name="user_id"/>
+                <field name="course_id"/>
+                <separator/>
+                <filter string="Passed" name="passed" domain="[('state', '=', 'passed')]"/>
+                <filter string="Failed" name="failed" domain="[('state', '=', 'failed')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Quiz" name="group_quiz" context="{'group_by': 'quiz_id'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Course" name="group_course" context="{'group_by': 'course_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Quiz Attempt Action -->
+    <record id="action_quiz_attempt_list" model="ir.actions.act_window">
+        <field name="name">Quiz Attempts</field>
+        <field name="res_model">learnsphere.quiz.attempt</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No quiz attempts yet
+            </p>
+            <p>
+                Quiz attempts will appear here when learners take quizzes.
+            </p>
+        </field>
+    </record>
+
+</odoo>

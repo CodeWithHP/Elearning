@@ -1,0 +1,407 @@
+/* LearnSphere Core Styles */
+
+/* ===== Global Variables ===== */
+:root {
+    --ls-primary: #667eea;
+    --ls-primary-dark: #5a67d8;
+    --ls-secondary: #48bb78;
+    --ls-accent: #ed8936;
+    --ls-dark: #2d3748;
+    --ls-light: #f7fafc;
+    --ls-gray: #718096;
+    --ls-border: #e2e8f0;
+}
+
+/* ===== Course Catalog ===== */
+.o_learnsphere_catalog {
+    background-color: var(--ls-light);
+    min-height: 100vh;
+}
+
+.o_learnsphere_catalog h1 {
+    color: var(--ls-dark);
+    font-weight: 700;
+}
+
+.o_course_card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--ls-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.o_course_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.o_course_card .card-title a {
+    color: var(--ls-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.o_course_card .card-title a:hover {
+    color: var(--ls-primary);
+}
+
+.o_course_card .badge {
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+/* ===== Course Detail ===== */
+.o_learnsphere_course_detail {
+    background-color: #fff;
+}
+
+.o_learnsphere_course_detail .breadcrumb {
+    background: none;
+    padding: 0;
+}
+
+.o_learnsphere_course_detail .breadcrumb-item a {
+    color: var(--ls-primary);
+}
+
+.o_learnsphere_course_detail h1 {
+    color: var(--ls-dark);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.o_learnsphere_course_detail .lead {
+    color: var(--ls-gray);
+}
+
+.o_learnsphere_course_detail .card {
+    border-radius: 12px;
+    border: 1px solid var(--ls-border);
+}
+
+.o_learnsphere_course_detail .card-header {
+    background-color: var(--ls-light);
+    border-bottom: 1px solid var(--ls-border);
+    font-weight: 600;
+}
+
+.o_learnsphere_course_detail .list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 1rem 1.25rem;
+}
+
+.o_learnsphere_course_detail .list-group-item:first-child {
+    border-top: none;
+}
+
+/* ===== Lesson Player ===== */
+.o_learnsphere_lesson_player {
+    background-color: #1a1a2e;
+}
+
+.o_learnsphere_lesson_player .o_lesson_content {
+    background-color: #000;
+}
+
+.o_learnsphere_lesson_player .ratio-16x9 {
+    background-color: #000;
+}
+
+.o_learnsphere_lesson_player .container-fluid {
+    padding: 0;
+}
+
+.o_learnsphere_lesson_player h3 {
+    color: var(--ls-dark);
+}
+
+.o_learnsphere_lesson_player .list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.o_learnsphere_lesson_player .list-group-item.active {
+    background-color: var(--ls-primary);
+    border-color: var(--ls-primary);
+}
+
+.o_learnsphere_lesson_player .list-group-item:hover:not(.active) {
+    background-color: var(--ls-light);
+}
+
+/* ===== Quiz Interface ===== */
+.o_learnsphere_quiz {
+    background: linear-gradient(135deg, var(--ls-light) 0%, #e2e8f0 100%);
+    min-height: 100vh;
+}
+
+.o_learnsphere_quiz .card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: none;
+}
+
+.o_learnsphere_quiz .card-title {
+    color: var(--ls-dark);
+    font-size: 1.25rem;
+    line-height: 1.6;
+}
+
+.o_learnsphere_quiz .list-group-item {
+    border-radius: 8px !important;
+    margin-bottom: 0.5rem;
+    border: 2px solid var(--ls-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.o_learnsphere_quiz .list-group-item:hover {
+    border-color: var(--ls-primary);
+    background-color: rgba(102, 126, 234, 0.05);
+}
+
+.o_learnsphere_quiz .list-group-item input:checked ~ span {
+    font-weight: 600;
+    color: var(--ls-primary);
+}
+
+.o_learnsphere_quiz .progress-bar {
+    background: linear-gradient(90deg, var(--ls-primary) 0%, var(--ls-secondary) 100%);
+}
+
+/* ===== Quiz Result ===== */
+.o_learnsphere_quiz_result {
+    background: linear-gradient(135deg, var(--ls-light) 0%, #e2e8f0 100%);
+    min-height: 100vh;
+}
+
+.o_learnsphere_quiz_result .card {
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+.o_learnsphere_quiz_result .fa-check-circle {
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== My Courses Dashboard ===== */
+.o_learnsphere_my_courses {
+    background-color: var(--ls-light);
+    min-height: 100vh;
+}
+
+.o_learnsphere_my_courses h1 {
+    color: var(--ls-dark);
+    font-weight: 700;
+}
+
+.o_learnsphere_my_courses .nav-tabs {
+    border-bottom: 2px solid var(--ls-border);
+}
+
+.o_learnsphere_my_courses .nav-tabs .nav-link {
+    border: none;
+    color: var(--ls-gray);
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+}
+
+.o_learnsphere_my_courses .nav-tabs .nav-link.active {
+    color: var(--ls-primary);
+    border-bottom: 3px solid var(--ls-primary);
+    background: none;
+}
+
+.o_learnsphere_my_courses .card {
+    border-radius: 12px;
+    border: 1px solid var(--ls-border);
+    transition: transform 0.2s ease;
+}
+
+.o_learnsphere_my_courses .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Learner Profile ===== */
+.o_learnsphere_profile {
+    background-color: var(--ls-light);
+    min-height: 100vh;
+}
+
+.o_learnsphere_profile .card {
+    border-radius: 12px;
+    border: 1px solid var(--ls-border);
+}
+
+.o_learnsphere_profile .card-header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--ls-border);
+    font-weight: 600;
+}
+
+.o_learnsphere_profile .rounded-circle {
+    border: 4px solid var(--ls-primary);
+}
+
+.o_learnsphere_profile .badge.bg-primary {
+    background: linear-gradient(90deg, var(--ls-primary) 0%, var(--ls-primary-dark) 100%) !important;
+    padding: 0.5rem 1rem;
+}
+
+.o_learnsphere_profile .fa-certificate {
+    color: var(--ls-accent);
+}
+
+/* ===== Progress Bars ===== */
+.progress {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--ls-primary) 0%, var(--ls-secondary) 100%);
+    transition: width 0.5s ease;
+}
+
+.progress-bar.bg-success {
+    background: linear-gradient(90deg, var(--ls-secondary) 0%, #38a169 100%) !important;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background: linear-gradient(90deg, var(--ls-primary) 0%, var(--ls-primary-dark) 100%);
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(90deg, var(--ls-primary-dark) 0%, var(--ls-primary) 100%);
+}
+
+.btn-success {
+    background: linear-gradient(90deg, var(--ls-secondary) 0%, #38a169 100%);
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--ls-primary);
+    border-color: var(--ls-primary);
+    border-radius: 8px;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--ls-primary);
+    border-color: var(--ls-primary);
+}
+
+/* ===== Badges ===== */
+.badge.bg-primary {
+    background-color: var(--ls-primary) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--ls-secondary) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--ls-accent) !important;
+    color: #fff !important;
+}
+
+/* ===== Stars Rating ===== */
+.fa-star.text-warning {
+    color: #f6e05e !important;
+}
+
+/* ===== Form Controls ===== */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ls-primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.o_course_card,
+.o_learnsphere_quiz .card,
+.o_learnsphere_profile .card {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+    .o_learnsphere_my_courses .nav-tabs .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .o_learnsphere_quiz .card-body {
+        padding: 1.5rem;
+    }
+    
+    .o_learnsphere_lesson_player .col-lg-3 {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-height: 50vh;
+        z-index: 1000;
+    }
+}
+
+/* ===== Tooltip ===== */
+.tooltip-inner {
+    background-color: var(--ls-dark);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ===== Loading States ===== */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--ls-border);
+    border-top-color: var(--ls-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

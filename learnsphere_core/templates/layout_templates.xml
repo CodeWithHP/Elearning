@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add Courses Menu to Website -->
+    <record id="menu_courses_website" model="website.menu">
+        <field name="name">Courses</field>
+        <field name="url">/courses</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- LearnSphere Layout Extension -->
+    <template id="learnsphere_assets_frontend" inherit_id="website.assets_frontend" name="LearnSphere Frontend Assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" href="/learnsphere_core/static/src/css/learnsphere.css"/>
+            <script src="/learnsphere_core/static/src/js/learnsphere.js"/>
+        </xpath>
+    </template>
+
+</odoo>
