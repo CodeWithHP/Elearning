@@ -1,4 +1,14 @@
-# 🎓 LearnSphere LMS - Ready to Deploy!
+# 🎓 LearnSphere LMS - Complete eLearning Management System
+
+![Odoo 17](https://img.shields.io/badge/Odoo-17.0-714B67?style=flat-square&logo=odoo)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-336791?style=flat-square&logo=postgresql&logoColor=white)
+![License](https://img.shields.io/badge/License-LGPL--3-green?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=flat-square)
+
+> **A complete, production-ready Odoo 17 eLearning Management System** with full-stack implementation, responsive frontend, and comprehensive documentation.
+
+---
 
 ## 📦 What You Have
 
